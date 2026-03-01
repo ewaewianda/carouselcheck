@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CarouselCheck — Preview your carousels before you post</title>
+<meta name="description" content="Upload your carousel slides and preview exactly how they'll look on Instagram and LinkedIn before posting. Free tool by @ewaewianda.">
+<meta property="og:title" content="CarouselCheck">
+<meta property="og:description" content="Preview your carousels before you post. Instagram & LinkedIn mockups, free.">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root {
+  --bg: #0c0c0e;
+  --bg2: #141416;
+  --bg3: #1c1c1f;
+  --surface: #1e1e22;
+  --border: rgba(255,255,255,0.08);
+  --text: #f0f0f0;
+  --text2: rgba(255,255,255,0.45);
+  --text3: rgba(255,255,255,0.2);
+  --accent: #e0ff2b;
+  --accent-dim: rgba(224,255,43,0.12);
+  --blue: #4f8ef7;
+  --blue-dim: rgba(79,142,247,0.12);
+  --red: #ff4444;
+  --phone-bg: #111113;
+  --phone-border: rgba(255,255,255,0.1);
+  --mockup-ui: #1a1a1e;
+  --shadow: 0 40px 100px rgba(0,0,0,0.6);
+}
+[data-theme="light"] {
+  --bg: #f2f2f0;
+  --bg2: #e8e8e5;
+  --bg3: #ddddd9;
+  --surface: #ffffff;
+  --border: rgba(0,0,0,0.08);
+  --text: #111111;
+  --text2: rgba(0,0,0,0.45);
+  --text3: rgba(0,0,0,0.2);
+  --accent: #c8e600;
+  --accent-dim: rgba(180,210,0,0.15);
+  --blue: #2563eb;
+  --blue-dim: rgba(37,99,235,0.1);
+  --phone-bg: #ffffff;
+  --phone-border: rgba(0,0,0,0.12);
+  --mockup-ui: #f8f8f8;
+  --shadow: 0 40px 100px rgba(0,0,0,0.15);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  transition: background 0.3s, color 0.3s;
+  overflow-x: hidden;
+}
+
+/* ─── HEADER ─── */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 40px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 100;
+  backdrop-filter: blur(12px);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo-mark {
+  width: 32px;
+  height: 32px;
+  background: var(--accent);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+.logo-text {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.5px;
+}
+.logo-text span { color: var(--accent); }
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.theme-toggle {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  transition: all 0.2s;
+}
+.theme-toggle:hover { border-color: var(--accent); }
+
+.by-tag {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text3);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.by-tag:hover { color: var(--text2); }
+
+/* ─── HERO ─── */
+.hero {
+  text-align: center;
+  padding: 64px 40px 48px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--accent-dim);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 100px;
+  margin-bottom: 24px;
+  letter-spacing: 0.5px;
+}
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--accent);
+}
+.hero p {
+  font-size: 17px;
+  color: var(--text2);
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+/* ─── PLATFORM TABS ─── */
+.platform-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 40px 40px;
+}
+.tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  color: var(--text2);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.tab-btn:hover { border-color: var(--text2); color: var(--text); }
+.tab-btn.active-ig {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+  color: var(--accent);
+}
+.tab-btn.active-li {
+  border-color: var(--blue);
+  background: var(--blue-dim);
+  color: var(--blue);
+}
+.tab-icon { font-size: 16px; }
+
+/* ─── MAIN LAYOUT ─── */
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 40px 80px;
+  gap: 40px;
+}
+
+/* ─── DROPZONE ─── */
+#dropzone {
+  width: 100%;
+  max-width: 560px;
+  border: 2px dashed var(--border);
+  border-radius: 20px;
+  padding: 56px 40px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s;
+  background: var(--surface);
+  position: relative;
+  overflow: hidden;
+}
+#dropzone::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, var(--accent-dim) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+#dropzone:hover::before, #dropzone.drag-over::before { opacity: 1; }
+#dropzone:hover, #dropzone.drag-over {
+  border-color: var(--accent);
+  border-style: solid;
+}
+.dz-icon {
+  font-size: 44px;
+  margin-bottom: 16px;
+  display: block;
+  position: relative;
+}
+.dz-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+  position: relative;
+}
+.dz-sub {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.6;
+  position: relative;
+}
+.dz-sub .highlight { color: var(--accent); font-weight: 600; }
+.dz-hint {
+  font-size: 12px;
+  color: var(--text3);
+  margin-top: 12px;
+  position: relative;
+}
+#fileInput { display: none; }
+
+/* ─── PREVIEW SECTION ─── */
+#preview-section {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  width: 100%;
+  animation: fadeUp 0.4s ease;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── TOOLBAR ─── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.tool-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text2);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.tool-btn:hover { border-color: var(--text2); color: var(--text); }
+.tool-btn.primary {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+  color: var(--accent);
+}
+.tool-btn.primary:hover { background: var(--accent); color: #000; }
+.tool-btn.danger { border-color: rgba(255,68,68,0.3); color: rgba(255,68,68,0.6); }
+.tool-btn.danger:hover { border-color: var(--red); color: var(--red); background: rgba(255,68,68,0.08); }
+
+/* ─── PHONE MOCKUP — INSTAGRAM ─── */
+.mockup-wrapper {
+  position: relative;
+}
+
+.phone {
+  width: 390px;
+  background: var(--phone-bg);
+  border-radius: 48px;
+  border: 1.5px solid var(--phone-border);
+  overflow: hidden;
+  box-shadow:
+    0 0 0 8px var(--bg),
+    0 0 0 9px var(--phone-border),
+    var(--shadow);
+  transition: all 0.3s;
+}
+
+/* Status bar */
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 28px 10px;
+  background: var(--mockup-ui);
+}
+[data-theme="dark"] .status-bar { background: #111113; }
+[data-theme="light"] .status-bar { background: #fff; }
+.status-time {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+.status-icons {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--text);
+}
+
+/* IG post header */
+.ig-post-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: var(--mockup-ui);
+  border-bottom: 1px solid var(--border);
+}
+[data-theme="dark"] .ig-post-header { background: #111113; }
+[data-theme="light"] .ig-post-header { background: #fff; }
+
+.ig-ring {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  padding: 2.5px;
+  flex-shrink: 0;
+}
+.ig-ring-inner {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  background: var(--mockup-ui);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-size: 13px; font-weight: 800;
+  color: var(--text);
+  overflow: hidden;
+}
+[data-theme="dark"] .ig-ring-inner { background: #111113; }
+[data-theme="light"] .ig-ring-inner { background: #fff; }
+
+.ig-post-meta { flex: 1; }
+.ig-post-name {
+  font-size: 13px; font-weight: 700;
+  color: var(--text); line-height: 1.2;
+}
+.ig-post-loc {
+  font-size: 11px; color: var(--text2);
+}
+.ig-post-more {
+  font-size: 20px; color: var(--text2);
+  cursor: pointer; padding: 0 4px;
+}
+
+/* Carousel viewport */
+.carousel-viewport {
+  width: 390px; height: 390px;
+  position: relative; overflow: hidden;
+  background: #000;
+  cursor: grab;
+  user-select: none;
+}
+.carousel-viewport:active { cursor: grabbing; }
+
+.slides-track {
+  display: flex; height: 100%;
+  transition: transform 0.32s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform;
+}
+.slide-item {
+  min-width: 390px; height: 390px;
+  flex-shrink: 0; overflow: hidden;
+}
+.slide-item img {
+  width: 100%; height: 100%;
+  object-fit: cover; display: block;
+  pointer-events: none;
+}
+
+/* Dots */
+.carousel-dots {
+  position: absolute; bottom: 10px;
+  left: 50%; transform: translateX(-50%);
+  display: flex; gap: 4px; z-index: 10;
+}
+.dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+  transition: all 0.2s; cursor: pointer;
+}
+.dot.active { background: #fff; width: 16px; border-radius: 3px; }
+
+/* Slide counter */
+.slide-badge {
+  position: absolute; top: 12px; right: 12px;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(8px);
+  color: #fff; font-size: 12px; font-weight: 700;
+  padding: 4px 10px; border-radius: 100px; z-index: 10;
+}
+
+/* IG actions bottom */
+.ig-post-actions {
+  padding: 10px 16px 4px;
+  background: var(--mockup-ui);
+}
+[data-theme="dark"] .ig-post-actions { background: #111113; }
+[data-theme="light"] .ig-post-actions { background: #fff; }
+
+.ig-action-row {
+  display: flex; align-items: center;
+  gap: 14px; margin-bottom: 8px;
+}
+.ig-icon { font-size: 22px; cursor: pointer; }
+.ig-icon-save { margin-left: auto; }
+.ig-likes { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 5px; }
+.ig-caption { font-size: 13px; color: var(--text2); line-height: 1.4; }
+.ig-caption strong { color: var(--text); font-weight: 700; }
+.ig-timestamp { font-size: 11px; color: var(--text3); margin-top: 6px; padding-bottom: 12px; }
+
+/* ─── LINKEDIN MOCKUP ─── */
+.li-browser {
+  width: 700px;
+  background: var(--phone-bg);
+  border-radius: 16px;
+  border: 1.5px solid var(--phone-border);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+[data-theme="dark"] .li-browser { background: #1b1b1f; }
+[data-theme="light"] .li-browser { background: #f3f2ef; }
+
+.li-browser-bar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 12px 16px;
+  background: var(--bg3);
+  border-bottom: 1px solid var(--border);
+}
+[data-theme="dark"] .li-browser-bar { background: #111113; }
+[data-theme="light"] .li-browser-bar { background: #e0e0de; }
+
+.li-dots { display: flex; gap: 6px; }
+.li-dot {
+  width: 12px; height: 12px; border-radius: 50%;
+}
+.li-dot-r { background: #ff5f57; }
+.li-dot-y { background: #febc2e; }
+.li-dot-g { background: #28c840; }
+.li-url {
+  flex: 1; background: var(--surface); border-radius: 6px;
+  padding: 5px 12px; font-size: 12px;
+  color: var(--text2); margin: 0 8px;
+}
+[data-theme="dark"] .li-url { background: #222226; }
+[data-theme="light"] .li-url { background: #fff; }
+
+.li-feed {
+  padding: 20px;
+  background: var(--phone-bg);
+}
+[data-theme="dark"] .li-feed { background: #1b1b1f; }
+[data-theme="light"] .li-feed { background: #f3f2ef; }
+
+.li-card {
+  background: var(--surface);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  max-width: 560px;
+  margin: 0 auto;
+}
+[data-theme="dark"] .li-card { background: #222226; }
+[data-theme="light"] .li-card { background: #fff; }
+
+.li-card-header {
+  display: flex; align-items: center;
+  gap: 10px; padding: 12px 16px;
+}
+.li-avatar {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: var(--blue); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-size: 16px; font-weight: 800; color: #fff;
+}
+.li-meta { flex: 1; }
+.li-name { font-size: 14px; font-weight: 700; color: var(--text); }
+.li-title { font-size: 12px; color: var(--text2); }
+.li-time { font-size: 11px; color: var(--text3); }
+.li-follow-btn {
+  font-size: 13px; font-weight: 700;
+  color: var(--blue); border: 1.5px solid var(--blue);
+  background: transparent; padding: 5px 14px;
+  border-radius: 100px; cursor: pointer;
+}
+
+.li-carousel-vp {
+  width: 100%; aspect-ratio: 1/1;
+  position: relative; overflow: hidden;
+  background: #000; cursor: grab;
+}
+.li-carousel-vp:active { cursor: grabbing; }
+
+.li-slides-track {
+  display: flex; height: 100%;
+  transition: transform 0.32s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.li-slide-item {
+  min-width: 100%; height: 100%;
+  flex-shrink: 0; overflow: hidden;
+}
+.li-slide-item img {
+  width: 100%; height: 100%;
+  object-fit: cover; display: block;
+  pointer-events: none;
+}
+
+.li-nav {
+  position: absolute; top: 50%;
+  transform: translateY(-50%);
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(8px);
+  border: none; color: #fff;
+  font-size: 16px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 10; transition: all 0.2s;
+}
+.li-nav:hover { background: rgba(0,0,0,0.85); }
+.li-nav-prev { left: 10px; }
+.li-nav-next { right: 10px; }
+.li-nav:disabled { opacity: 0.3; cursor: default; }
+
+.li-slide-counter {
+  position: absolute; bottom: 10px; right: 12px;
+  background: rgba(0,0,0,0.55); backdrop-filter: blur(8px);
+  color: #fff; font-size: 11px; font-weight: 700;
+  padding: 3px 9px; border-radius: 100px; z-index: 10;
+}
+
+.li-card-footer {
+  padding: 10px 16px 12px;
+}
+.li-reactions {
+  display: flex; align-items: center;
+  gap: 4px; margin-bottom: 8px;
+}
+.li-reaction-icons { font-size: 16px; }
+.li-reaction-count { font-size: 12px; color: var(--text2); margin-left: 4px; }
+.li-actions-row {
+  display: flex; border-top: 1px solid var(--border);
+  padding-top: 8px; gap: 4px;
+}
+.li-action {
+  flex: 1; display: flex; align-items: center;
+  justify-content: center; gap: 5px;
+  padding: 8px 4px; border-radius: 8px;
+  font-size: 12px; font-weight: 600;
+  color: var(--text2); cursor: pointer;
+  transition: background 0.15s;
+}
+.li-action:hover { background: var(--bg3); color: var(--text); }
+
+/* ─── THUMBNAIL STRIP ─── */
+.thumb-strip {
+  display: flex; gap: 8px;
+  max-width: 390px; overflow-x: auto;
+  padding-bottom: 4px; scrollbar-width: none;
+}
+.thumb-strip.li-width { max-width: 560px; }
+.thumb-strip::-webkit-scrollbar { display: none; }
+.thumb {
+  width: 54px; height: 54px; border-radius: 8px;
+  overflow: hidden; flex-shrink: 0; cursor: pointer;
+  border: 2px solid transparent;
+  opacity: 0.45; transition: all 0.15s;
+}
+.thumb.active-ig { border-color: var(--accent); opacity: 1; }
+.thumb.active-li { border-color: var(--blue); opacity: 1; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ─── NAV CONTROLS ─── */
+.nav-controls {
+  display: flex; align-items: center; gap: 12px;
+}
+.nav-btn {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: var(--surface); color: var(--text);
+  font-size: 16px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+.nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+.nav-btn:disabled { opacity: 0.2; pointer-events: none; }
+.nav-info {
+  font-size: 13px; font-weight: 600;
+  color: var(--text2); min-width: 50px; text-align: center;
+}
+.kbd-hint {
+  font-size: 11px; color: var(--text3);
+  text-align: center;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 40px;
+  display: flex; align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap; gap: 12px;
+}
+.footer-brand {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px; font-weight: 700;
+  color: var(--text);
+}
+.footer-brand span { color: var(--accent); }
+.footer-credit {
+  font-size: 12px; color: var(--text3);
+}
+.footer-credit a {
+  color: var(--text2); text-decoration: none;
+  font-weight: 600; transition: color 0.2s;
+}
+.footer-credit a:hover { color: var(--text); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 760px) {
+  header { padding: 16px 20px; }
+  .hero { padding: 40px 20px 32px; }
+  .platform-tabs { padding: 0 20px 32px; }
+  .main { padding: 0 20px 60px; }
+  .phone { width: 340px; }
+  .carousel-viewport { width: 340px; height: 340px; }
+  .slide-item { min-width: 340px; }
+  .li-browser { width: 340px; }
+  footer { padding: 20px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-mark">🎠</div>
+    <div class="logo-text">Carousel<span>Check</span></div>
+  </div>
+  <div class="header-right">
+    <a href="https://instagram.com/ewaewianda" target="_blank" class="by-tag">by @ewaewianda</a>
+    <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn" title="Toggle theme">🌙</button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-badge">✦ Free · No signup · Works in browser</div>
+  <h1>See your carousel<br>before you <em>post it.</em></h1>
+  <p>Upload your slides and preview exactly how they'll look on Instagram and LinkedIn. Swipe, check, download.</p>
+</div>
+
+<!-- Platform tabs -->
+<div class="platform-tabs">
+  <button class="tab-btn active-ig" id="tab-ig" onclick="switchPlatform('ig')">
+    <span class="tab-icon">📸</span> Instagram
+  </button>
+  <button class="tab-btn" id="tab-li" onclick="switchPlatform('li')">
+    <span class="tab-icon">💼</span> LinkedIn
+  </button>
+</div>
+
+<div class="main">
+
+  <!-- Dropzone -->
+  <div id="dropzone" onclick="document.getElementById('fileInput').click()">
+    <span class="dz-icon">🖼️</span>
+    <div class="dz-title">Drop your slides here</div>
+    <div class="dz-sub">
+      Drag & drop your carousel images<br>
+      or <span class="highlight">click to browse files</span>
+    </div>
+    <div class="dz-hint">PNG · JPG · Multiple files · Auto-sorted by filename</div>
+  </div>
+  <input type="file" id="fileInput" accept="image/*" multiple>
+
+  <!-- Preview -->
+  <div id="preview-section">
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <button class="tool-btn" onclick="document.getElementById('fileInput').click()">＋ Add slides</button>
+      <button class="tool-btn primary" id="downloadBtn" onclick="downloadPreview()">↓ Screenshot</button>
+      <button class="tool-btn danger" onclick="resetAll()">✕ Reset</button>
+    </div>
+
+    <!-- INSTAGRAM MOCKUP -->
+    <div id="ig-mockup" class="mockup-wrapper">
+      <div class="phone" id="ig-phone">
+        <div class="status-bar">
+          <span class="status-time" id="ig-clock">9:41</span>
+          <div class="status-icons">
+            <span>▲▲▲</span>
+            <span style="font-size:11px;">WiFi</span>
+            <span>🔋</span>
+          </div>
+        </div>
+        <div class="ig-post-header">
+          <div class="ig-ring">
+            <div class="ig-ring-inner">E</div>
+          </div>
+          <div class="ig-post-meta">
+            <div class="ig-post-name">ewaewianda</div>
+            <div class="ig-post-loc">Preview</div>
+          </div>
+          <div class="ig-post-more">···</div>
+        </div>
+        <div class="carousel-viewport" id="igViewport">
+          <div class="slides-track" id="igTrack"></div>
+          <div class="carousel-dots" id="igDots"></div>
+          <div class="slide-badge" id="igCounter">1 / 1</div>
+        </div>
+        <div class="ig-post-actions">
+          <div class="ig-action-row">
+            <span class="ig-icon" id="heartBtn" onclick="toggleLike()" style="cursor:pointer;">🤍</span>
+            <span class="ig-icon">💬</span>
+            <span class="ig-icon">✈️</span>
+            <span class="ig-icon ig-icon-save">🔖</span>
+          </div>
+          <div class="ig-likes" id="likeCount">2,847 likes</div>
+          <div class="ig-caption"><strong>ewaewianda</strong> Swipe to see all slides 👉</div>
+          <div class="ig-timestamp">2 hours ago</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LINKEDIN MOCKUP -->
+    <div id="li-mockup" class="mockup-wrapper" style="display:none;">
+      <div class="li-browser" id="li-browser">
+        <div class="li-browser-bar">
+          <div class="li-dots">
+            <div class="li-dot li-dot-r"></div>
+            <div class="li-dot li-dot-y"></div>
+            <div class="li-dot li-dot-g"></div>
+          </div>
+          <div class="li-url">linkedin.com/feed</div>
+        </div>
+        <div class="li-feed">
+          <div class="li-card">
+            <div class="li-card-header">
+              <div class="li-avatar">E</div>
+              <div class="li-meta">
+                <div class="li-name">ewaewianda</div>
+                <div class="li-title">Creator · Content Strategist</div>
+                <div class="li-time">2h · 🌍</div>
+              </div>
+              <button class="li-follow-btn">+ Follow</button>
+            </div>
+            <div class="li-carousel-vp" id="liViewport">
+              <div class="li-slides-track" id="liTrack"></div>
+              <button class="li-nav li-nav-prev" id="liPrev" onclick="liNavigate(-1)" disabled>‹</button>
+              <button class="li-nav li-nav-next" id="liNext" onclick="liNavigate(1)">›</button>
+              <div class="li-slide-counter" id="liCounter">1 / 1</div>
+            </div>
+            <div class="li-card-footer">
+              <div class="li-reactions">
+                <span class="li-reaction-icons">👍❤️💡</span>
+                <span class="li-reaction-count">1,284 reactions · 47 comments</span>
+              </div>
+              <div class="li-actions-row">
+                <div class="li-action">👍 Like</div>
+                <div class="li-action">💬 Comment</div>
+                <div class="li-action">↩️ Repost</div>
+                <div class="li-action">✉️ Send</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thumbnail strip -->
+    <div class="thumb-strip" id="thumbStrip"></div>
+
+    <!-- Nav -->
+    <div class="nav-controls">
+      <button class="nav-btn" id="prevBtn" onclick="navigate(-1)" disabled>←</button>
+      <span class="nav-info" id="navInfo">1 / 1</span>
+      <button class="nav-btn" id="nextBtn" onclick="navigate(1)">→</button>
+    </div>
+    <div class="kbd-hint">← → arrow keys · drag to swipe</div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="footer-brand">Carousel<span>Check</span></div>
+  <div class="footer-credit">
+    Made by <a href="https://instagram.com/ewaewianda" target="_blank">@ewaewianda</a> · Free forever
+  </div>
+</footer>
+
+<script>
+// ── STATE
+let slides = [];
+let current = 0;
+let platform = 'ig';
+let liked = false;
+let likeBase = 2847;
+
+// ── THEME
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.getElementById('themeBtn').textContent = isDark ? '☀️' : '🌙';
+}
+
+// ── CLOCK
+function updateClock() {
+  const now = new Date();
+  const h = now.getHours().toString().padStart(2,'0');
+  const m = now.getMinutes().toString().padStart(2,'0');
+  document.getElementById('ig-clock').textContent = `${h}:${m}`;
+}
+updateClock();
+setInterval(updateClock, 10000);
+
+// ── PLATFORM SWITCH
+function switchPlatform(p) {
+  platform = p;
+  document.getElementById('tab-ig').className = 'tab-btn' + (p==='ig' ? ' active-ig' : '');
+  document.getElementById('tab-li').className = 'tab-btn' + (p==='li' ? ' active-li' : '');
+  document.getElementById('ig-mockup').style.display = p==='ig' ? 'block' : 'none';
+  document.getElementById('li-mockup').style.display = p==='li' ? 'block' : 'none';
+  document.querySelector('.thumb-strip').className = 'thumb-strip' + (p==='li' ? ' li-width' : '');
+  updateThumbs();
+  goTo(current, false);
+}
+
+// ── FILE LOADING
+document.getElementById('fileInput').addEventListener('change', e => loadFiles(e.target.files));
+
+const dropzone = document.getElementById('dropzone');
+dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('drag-over'); });
+dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag-over'));
+dropzone.addEventListener('drop', e => {
+  e.preventDefault();
+  dropzone.classList.remove('drag-over');
+  loadFiles(e.dataTransfer.files);
+});
+
+function loadFiles(files) {
+  const imgs = Array.from(files)
+    .filter(f => f.type.startsWith('image/'))
+    .sort((a,b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+  if (!imgs.length) return;
+
+  let done = 0;
+  const newSlides = new Array(imgs.length);
+  imgs.forEach((f, i) => {
+    const r = new FileReader();
+    r.onload = e => {
+      newSlides[i] = e.target.result;
+      if (++done === imgs.length) {
+        slides = [...slides, ...newSlides];
+        current = 0;
+        render();
+        dropzone.style.display = 'none';
+        const ps = document.getElementById('preview-section');
+        ps.style.display = 'flex';
+      }
+    };
+    r.readAsDataURL(f);
+  });
+}
+
+// ── RENDER
+function render() {
+  renderTrack('igTrack', 390);
+  renderTrack('liTrack', null, true);
+  updateThumbs();
+  renderDots();
+  goTo(current, false);
+}
+
+function renderTrack(trackId, slideWidth, isLi = false) {
+  const track = document.getElementById(trackId);
+  track.innerHTML = '';
+  slides.forEach(src => {
+    const div = document.createElement('div');
+    div.className = isLi ? 'li-slide-item' : 'slide-item';
+    if (slideWidth) div.style.minWidth = slideWidth + 'px';
+    const img = document.createElement('img');
+    img.src = src;
+    div.appendChild(img);
+    track.appendChild(div);
+  });
+}
+
+function renderDots() {
+  const dots = document.getElementById('igDots');
+  dots.innerHTML = '';
+  if (slides.length <= 10) {
+    slides.forEach((_, i) => {
+      const d = document.createElement('div');
+      d.className = 'dot' + (i === current ? ' active' : '');
+      d.onclick = () => goTo(i);
+      dots.appendChild(d);
+    });
+  }
+}
+
+function updateThumbs() {
+  const strip = document.getElementById('thumbStrip');
+  strip.innerHTML = '';
+  slides.forEach((src, i) => {
+    const t = document.createElement('div');
+    const activeClass = platform === 'ig' ? 'active-ig' : 'active-li';
+    t.className = 'thumb' + (i === current ? ' ' + activeClass : '');
+    t.onclick = () => goTo(i);
+    const img = document.createElement('img');
+    img.src = src;
+    t.appendChild(img);
+    strip.appendChild(t);
+  });
+}
+
+// ── NAVIGATION
+function goTo(idx, animate = true) {
+  current = Math.max(0, Math.min(idx, slides.length - 1));
+
+  // IG
+  const igTrack = document.getElementById('igTrack');
+  igTrack.style.transition = animate ? 'transform 0.32s cubic-bezier(0.25,0.46,0.45,0.94)' : 'none';
+  igTrack.style.transform = `translateX(${-current * 390}px)`;
+  document.getElementById('igCounter').textContent = `${current+1} / ${slides.length}`;
+
+  // LI
+  const liTrack = document.getElementById('liTrack');
+  const liVp = document.getElementById('liViewport');
+  const liWidth = liVp ? liVp.offsetWidth : 560;
+  liTrack.style.transition = animate ? 'transform 0.32s cubic-bezier(0.25,0.46,0.45,0.94)' : 'none';
+  liTrack.style.transform = `translateX(${-current * 100}%)`;
+  document.getElementById('liCounter').textContent = `${current+1} / ${slides.length}`;
+
+  // LI nav buttons
+  document.getElementById('liPrev').disabled = current === 0;
+  document.getElementById('liNext').disabled = current === slides.length - 1;
+
+  // Global nav
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').disabled = current === slides.length - 1;
+  document.getElementById('navInfo').textContent = `${current+1} / ${slides.length}`;
+
+  // Dots
+  document.querySelectorAll('#igDots .dot').forEach((d,i) => d.classList.toggle('active', i===current));
+
+  // Thumbs
+  const activeClass = platform === 'ig' ? 'active-ig' : 'active-li';
+  document.querySelectorAll('.thumb').forEach((t,i) => {
+    t.className = 'thumb' + (i===current ? ' '+activeClass : '');
+  });
+
+  // Scroll thumb into view
+  const thumbs = document.querySelectorAll('.thumb');
+  if (thumbs[current]) thumbs[current].scrollIntoView({ behavior:'smooth', inline:'center', block:'nearest' });
+}
+
+function navigate(dir) { goTo(current + dir); }
+function liNavigate(dir) { goTo(current + dir); }
+
+// ── SWIPE — Instagram
+setupSwipe('igViewport', 'igTrack', 390, false);
+setupSwipe('liViewport', 'liTrack', null, true);
+
+function setupSwipe(vpId, trackId, width, isPct) {
+  const vp = document.getElementById(vpId);
+  if (!vp) return;
+  let startX = 0, dragging = false, offset = 0;
+
+  vp.addEventListener('mousedown', e => { dragging=true; startX=e.clientX; offset=0; document.getElementById(trackId).style.transition='none'; });
+  window.addEventListener('mousemove', e => {
+    if (!dragging) return;
+    offset = e.clientX - startX;
+    const base = isPct ? -current * 100 : -current * width;
+    const track = document.getElementById(trackId);
+    if (isPct) {
+      const vpW = vp.offsetWidth;
+      track.style.transform = `translateX(calc(${base}% + ${offset}px))`;
+    } else {
+      track.style.transform = `translateX(${base + offset}px)`;
+    }
+  });
+  window.addEventListener('mouseup', () => {
+    if (!dragging) return;
+    dragging = false;
+    if (offset < -60) navigate(1);
+    else if (offset > 60) navigate(-1);
+    else goTo(current);
+    offset = 0;
+  });
+
+  vp.addEventListener('touchstart', e => { startX=e.touches[0].clientX; document.getElementById(trackId).style.transition='none'; }, { passive:true });
+  vp.addEventListener('touchmove', e => {
+    offset = e.touches[0].clientX - startX;
+    const base = isPct ? -current * 100 : -current * width;
+    const track = document.getElementById(trackId);
+    if (isPct) track.style.transform = `translateX(calc(${base}% + ${offset}px))`;
+    else track.style.transform = `translateX(${base + offset}px)`;
+  }, { passive:true });
+  vp.addEventListener('touchend', () => {
+    if (offset < -60) navigate(1);
+    else if (offset > 60) navigate(-1);
+    else goTo(current);
+    offset = 0;
+  });
+}
+
+// ── KEYBOARD
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') navigate(-1);
+  if (e.key === 'ArrowRight') navigate(1);
+});
+
+// ── LIKE toggle (fun)
+function toggleLike() {
+  liked = !liked;
+  document.getElementById('heartBtn').textContent = liked ? '❤️' : '🤍';
+  document.getElementById('likeCount').textContent = (liked ? likeBase+1 : likeBase).toLocaleString() + ' likes';
+}
+
+// ── SCREENSHOT DOWNLOAD
+async function downloadPreview() {
+  const btn = document.getElementById('downloadBtn');
+  btn.textContent = '⏳ Capturing...';
+  btn.disabled = true;
+
+  const target = platform === 'ig'
+    ? document.getElementById('ig-phone')
+    : document.getElementById('li-browser');
+
+  try {
+    const canvas = await html2canvas(target, {
+      scale: 2,
+      useCORS: true,
+      allowTaint: true,
+      backgroundColor: null,
+      logging: false
+    });
+    const link = document.createElement('a');
+    link.download = `carouselcheck-${platform}-slide${current+1}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  } catch(e) {
+    alert('Screenshot failed. Try again.');
+  }
+
+  btn.textContent = '↓ Screenshot';
+  btn.disabled = false;
+}
+
+// ── RESET
+function resetAll() {
+  slides = []; current = 0;
+  ['igTrack','liTrack','igDots','thumbStrip'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = '';
+  });
+  document.getElementById('fileInput').value = '';
+  document.getElementById('dropzone').style.display = 'block';
+  document.getElementById('preview-section').style.display = 'none';
+}
+</script>
+</body>
+</html>
